@@ -1,22 +1,35 @@
-import NavBar from "./NavBar"
-import SignUp from "./SignUp"
+import SignUp from "./SignUp.jsx"
+import NavBar from "./NavBar.jsx"
+import ProductCard from "./ProductCard.jsx"
+import Login from "./Login.jsx"
+import Home from "./Home.jsx"
+import {Routes, Route} from "react-router-dom"
+// w-1/3
+// sm	40rem (640px)	
+// md	48rem (768px)	
+// lg	64rem (1024px)
+// xl	80rem (1280px)	
+// 2xl	96rem (1536px)
 
-function App() {
-
-  //main :justify-content
-  //cross : items-
+const App = () => {
   return (
-    <div className="flex border-4 justify-evenly hover:bg-yellow-400 min-h-screen items-center">
-      {/* <NavBar />
-      <SignUp /> */}
-      <p className=" hover:text-blue-500 text-red-800 text-5xl font-semibold border-2 p-5 w-[300px]   bg-gray-200 shadow-lg">Hello World</p>
-      <p className="text-red-800 text-5xl font-semibold border-2 p-5  w-[300px]  bg-gray-200 shadow-lg">Hello World</p>
-      <p className="text-red-800 text-5xl font-semibold border-2 p-5  w-[300px]  bg-gray-200 shadow-lg">Hello World</p>
-      <p className="text-red-800 text-5xl font-semibold border-2 p-5  w-[300px]  bg-gray-200 shadow-lg">Hello World</p>
-    </div>
+    // <div className="">
+    //   <NavBar/>
+    //   {/* <Login/> */}
+    //   <Home/>
+    //   {/* <SignUp /> */}
+    //  {/* <ProductCard/> */}
+    // </div>
+    <Routes>
+      <Route path="/" element={<Home/>}/>
+      <Route path="/home" element={<Home/>}/>
+
+      <Route path="/login" element={<Login/>}/>
+      <Route path="/signup" element={<SignUp/>}/>
+     { /* <Route path="/product/:id" element={<ProductCard/>}/> */}
+     {/* <Route path="*" element={<NotFound/>}/> */}
+    </Routes>
   )
 }
 
-//xs sm md lg xl 2xl 3xl
-
-export default App
+export default App;
